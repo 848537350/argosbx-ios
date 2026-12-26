@@ -82,3 +82,5 @@ https://twoyi.app/zh/install
 - 私钥只支持未加密的 OpenSSH 格式 Ed25519 / RSA。
 - 编译还没在真机上验证过，第一次 Actions 构建如有报错，
   把日志发回来修。
+
+<!-- build trigger 2026-12-26 -->
