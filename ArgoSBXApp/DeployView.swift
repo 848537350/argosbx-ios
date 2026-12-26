@@ -105,7 +105,7 @@ struct DeployView: View {
             Spacer()
         }
         .padding(14)
-        .background(Color.white.opacity(0.72))
+        .background(Color.white.opacity(0.55))
         .clipShape(RoundedRectangle(cornerRadius: 18))
     }
 
@@ -129,7 +129,7 @@ struct DeployView: View {
                         .multilineTextAlignment(.center)
                         .frame(width: 86)
                         .padding(.vertical, 7)
-                        .background(Color.white.opacity(0.9))
+                        .background(Color.white.opacity(0.65))
                         .clipShape(RoundedRectangle(cornerRadius: 9))
                         .disabled(!config.setting(def.id).enabled)
                         .opacity(config.setting(def.id).enabled ? 1 : 0.45)

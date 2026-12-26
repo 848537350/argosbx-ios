@@ -8,6 +8,7 @@ struct ArgoSBXApp: App {
         WindowGroup {
             ContentView()
                 .environmentObject(store)
+                .preferredColorScheme(.light)
         }
     }
 }

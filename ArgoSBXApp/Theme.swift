@@ -41,7 +41,7 @@ struct Card<Content: View>: View {
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.white.opacity(0.72))
+        .background(Color.white.opacity(0.55))
         .clipShape(RoundedRectangle(cornerRadius: 18))
         .shadow(color: Color.black.opacity(0.05), radius: 8, y: 3)
     }
@@ -71,7 +71,7 @@ struct FieldRow: View {
                 .frame(maxWidth: 190)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 7)
-                .background(Color.white.opacity(0.9))
+                .background(Color.white.opacity(0.65))
                 .clipShape(RoundedRectangle(cornerRadius: 9))
         }
     }
