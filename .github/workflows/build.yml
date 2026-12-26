@@ -1,0 +1,27 @@
+name: Build iOS IPA
+permissions:
+  contents: write
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned IPA
+        run: |
+          base64 -D -i ArgoSBXApp/icon.b64 -o ArgoSBXApp/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild build -project ArgoSBX.xcodeproj -scheme ArgoSBX -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ArgoSBX.app Payload/
+          zip -qry ArgoSBX-unsigned.ipa Payload
+          ls -lh ArgoSBX-unsigned.ipa
+      - name: Publish IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-${{ github.run_number }}" ArgoSBX-unsigned.ipa --title "ArgoSBX IPA build ${{ github.run_number }}" --notes "Unsigned IPA, install via SideStore."
