@@ -1,0 +1,34 @@
+name: ArgoSBX
+options:
+  bundleIdPrefix: com.ge
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  Citadel:
+    url: https://github.com/orlandos-nl/Citadel
+    from: "0.11.0"
+targets:
+  ArgoSBX:
+    type: application
+    platform: iOS
+    sources:
+      - ArgoSBXApp
+    dependencies:
+      - package: Citadel
+    info:
+      path: ArgoSBXApp/Info.plist
+      properties:
+        CFBundleDisplayName: ArgoSBX部署
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocalNetworkUsageDescription: 用于通过 SSH 连接你自己的服务器进行部署和维护。
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ge.argosbx
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "5.0"
+        ENABLE_PREVIEWS: NO
