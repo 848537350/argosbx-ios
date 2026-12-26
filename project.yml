@@ -2,19 +2,31 @@ name: ArgoSBX
 options:
   bundleIdPrefix: com.ge
   deploymentTarget:
-    iOS: "16.0"
+    iOS: "17.0"
 packages:
   Citadel:
     url: https://github.com/orlandos-nl/Citadel
     from: "0.11.0"
+  Crypto:
+    url: https://github.com/apple/swift-crypto
+    from: "3.12.3"
+  NIOCore:
+    url: https://github.com/apple/swift-nio
+    from: "2.81.0"
 targets:
   ArgoSBX:
     type: application
     platform: iOS
     sources:
-      - ArgoSBXApp
+      - path: ArgoSBXApp
+        excludes:
+          - "icon.b64"
     dependencies:
       - package: Citadel
+      - package: Crypto
+        product: Crypto
+      - package: NIOCore
+        product: NIOCore
     info:
       path: ArgoSBXApp/Info.plist
       properties:

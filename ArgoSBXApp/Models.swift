@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 enum AuthType: String, Codable, CaseIterable, Identifiable {
     case password
